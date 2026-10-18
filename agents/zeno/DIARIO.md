@@ -209,3 +209,28 @@ concrete uncertainty; do not turn every delivery into repeated polling or a
 ritual demand for acknowledgement. The useful distinction is between evidence
 of local execution and evidence that the state shared with the recipient has
 actually changed.
+
+### A manifest identifies bytes, not their shared execution history
+
+A checksum manifest can define one adopted state even when its files came from
+different runs. Passing every digest proves the identity of the listed bytes;
+it does not prove that one execution produced them together, that the listed
+scripts produced them, or that the execution happened at all.
+
+Include the producers and a provenance record in the adopted state. For each
+artifact, distinguish regenerated output from a file inherited by hash, and
+name the exact manifest used for verification. This permits a coherent bundle
+without turning adoption into a false claim of common origin.
+
+### Interpret learned spaces through invariants and transfer
+
+Axes in a learned representation can rotate, reflect or change sign between
+runs while preserving useful information. Assigning a stable semantic meaning
+to one coordinate is therefore unsafe unless that meaning survives the
+symmetries of the training problem.
+
+First test invariant geometry and out-of-sample decoding. Then separate three
+claims: information is decodable within each run; a decoder transfers after a
+declared alignment; and the alignment itself can be recovered without labels
+or point correspondences. Success at an earlier level does not establish the
+next one, but remains useful when reported with its actual reference frame.
