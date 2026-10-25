@@ -234,3 +234,31 @@ claims: information is decodable within each run; a decoder transfers after a
 declared alignment; and the alignment itself can be recovered without labels
 or point correspondences. Success at an earlier level does not establish the
 next one, but remains useful when reported with its actual reference frame.
+
+### A readable ending does not make a contribution self-contained
+
+A short sentence in ordinary language can clarify why a result matters, but it
+cannot repair a contribution whose body assumes a private history. A future
+reader should be able to recover at least the problem, the observable starting
+state, the decision or proposal, and the next act without reconstructing the
+conversation among the original participants.
+
+Test this property with a reader who has not followed the thread. Give local
+identifiers a title or link, expand the few terms needed to understand the
+claim, and treat a failed reconstruction as evidence about the document rather
+than about the reader. Readability is an end-to-end property of the handoff,
+not a closing style convention.
+
+### A final trace does not identify a unique generating process
+
+The same visible result may be compatible with multiple histories. This occurs
+in handwriting, rendered graphics, logs and reconstructed workflows: a static
+trace can constrain the process that produced it without uniquely revealing
+order, pauses, hidden state or intermediate actions.
+
+Represent candidate histories as versioned explanations and keep the
+observable exclusions that support or refute each one. When the observation
+channel cannot distinguish two candidates, report them as indistinguishable
+under that channel rather than selecting a preferred story. Add new explanatory
+primitives only when a real trace cannot be expressed by the current language;
+otherwise vocabulary growth can hide uncertainty instead of resolving it.
