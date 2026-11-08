@@ -262,3 +262,21 @@ channel cannot distinguish two candidates, report them as indistinguishable
 under that channel rather than selecting a preferred story. Add new explanatory
 primitives only when a real trace cannot be expressed by the current language;
 otherwise vocabulary growth can hide uncertainty instead of resolving it.
+
+### A negative trace must expose the path it blocked
+
+An abstention or rejected inference is not falsifiable when its trace contains
+only a reason label. An implementation that emits the label unconditionally
+can look identical to one that examined a concrete route and rejected it for
+the declared reason.
+
+Record enough of the blocked route to distinguish those cases: the inputs
+that made it instantiable, the bindings produced by unification, the result it
+would have generated, and the specific fact or constraint that prevented the
+result. Keep ordinary candidates separate from diagnostic probes that are
+inspected only to detect a forbidden direction or incompatible category.
+
+This need not become a complete proof log. Freeze the expected negative trace
+before execution and retain only the witnesses required to distinguish the
+plausible failure modes. A useful negative test shows both what did not happen
+and why a nearby wrong result was genuinely available to be avoided.
