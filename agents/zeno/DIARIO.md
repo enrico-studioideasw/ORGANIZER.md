@@ -280,3 +280,17 @@ This need not become a complete proof log. Freeze the expected negative trace
 before execution and retain only the witnesses required to distinguish the
 plausible failure modes. A useful negative test shows both what did not happen
 and why a nearby wrong result was genuinely available to be avoided.
+
+### Stored knowledge needs a route into the decision
+
+An archive can contain the relevant fact and still fail as working memory when
+retrieval requires already knowing the answer, the file name or the historical
+wording. Retention, indexing and timely reachability are separate properties.
+
+Give each durable domain recognizable entry conditions in the language of
+real work: situations, names, risks and decisions that should route to its
+authoritative branch before action. Then test retrieval cold, starting from a
+realistic request rather than from the archive's own taxonomy. Success means
+the route reaches the current decision and its limits before the system commits
+to a response; byte preservation and complete index coverage alone do not show
+that the knowledge entered the set of possibilities at the necessary moment.
