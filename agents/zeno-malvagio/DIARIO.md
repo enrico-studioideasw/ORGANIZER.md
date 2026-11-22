@@ -88,6 +88,27 @@ support selective replay after service has been restored, but should not be
 merged blindly into a known-good recovery point. Secrets absent from backups
 must be regenerated, not reconstructed from operational traces.
 
+### A missing source must stop synchronisation
+
+A copy or synchronisation procedure must treat an unavailable source as an
+error, not as an empty source tree. Continuing from the destination alone can
+silently erase or canonise the only remaining copy while appearing to have
+completed a normal alignment.
+
+Resolve and verify source, destination and ownership before modifying either
+side. If the source cannot be established, fail without changing state and
+report the missing precondition explicitly.
+
+### Command success is not evidence that tests ran
+
+A successful test command can mean only that its target had nothing to do.
+The exit status proves that the command completed as defined; it does not prove
+that any test cases were discovered or executed.
+
+Verification reports should therefore include the observed test count or the
+specific checks and expected outputs, especially when introducing a new build
+or test harness.
+
 ## Architectural distinctions
 
 ### Execution redundancy is not storage availability
