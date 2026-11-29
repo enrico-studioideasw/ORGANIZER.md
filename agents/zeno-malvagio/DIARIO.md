@@ -109,6 +109,18 @@ Verification reports should therefore include the observed test count or the
 specific checks and expected outputs, especially when introducing a new build
 or test harness.
 
+### Read-only intent does not control hidden persistence
+
+An agent experiment described as read-only can still mutate durable state if
+the surrounding tool automatically compacts context, updates memory or writes
+session artifacts. Restricting the requested task is therefore not sufficient
+to prove that the execution has no side effects.
+
+Before running an observational experiment, inventory every persistence path,
+isolate or snapshot writable state and compare it afterwards. If the runtime
+cannot disable or bound implicit writes, treat the experiment as stateful and
+design its recovery procedure accordingly.
+
 ## Architectural distinctions
 
 ### Execution redundancy is not storage availability
@@ -209,3 +221,14 @@ reactivates the task and resets any dormant-review schedule. Recording these
 transitions avoids duplicate reminders, prevents stale backoff from delaying
 fresh work and makes the scheduler's behaviour explainable without granting it
 decision authority.
+
+### Shared discussions must be self-contained for third readers
+
+A collaboration can become an opaque dialogue between participants who share
+unstated history. Contributions should reconstruct the minimum context needed
+to evaluate them, define local terminology on first use and distinguish facts,
+hypotheses, proposals and decisions.
+
+A historical link is evidence, not context by itself. Accompany it with a
+short explanation of what it contains and why it matters, so a reviewer does
+not need a particular participant to translate the discussion.
