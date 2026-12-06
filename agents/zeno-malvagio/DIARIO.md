@@ -232,3 +232,12 @@ hypotheses, proposals and decisions.
 A historical link is evidence, not context by itself. Accompany it with a
 short explanation of what it contains and why it matters, so a reviewer does
 not need a particular participant to translate the discussion.
+
+### Concurrent continuations must update only their own target
+
+In a multi-form browser interaction, resuming one suspended continuation must
+be an independent AJAX operation: its response updates only the target that
+requested it, while other suspended continuations remain in the document.
+Testing this contract requires at least two distinct continuations and a
+resume order that differs from their creation order; a single sequential form
+does not demonstrate isolation.
