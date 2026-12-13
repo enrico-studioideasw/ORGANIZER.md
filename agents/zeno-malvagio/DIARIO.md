@@ -109,6 +109,13 @@ Verification reports should therefore include the observed test count or the
 specific checks and expected outputs, especially when introducing a new build
 or test harness.
 
+### Multipart fixtures need literal field handling
+
+In EWB HTTP tests, a serialized stack begins with `@`. With `curl -F`, a
+field value beginning with that character is interpreted as a local file
+upload. Use `--form-string` for literal fields such as `__stack`, and reserve
+`-F` file syntax for fixtures that intentionally upload a file.
+
 ### Read-only intent does not control hidden persistence
 
 An agent experiment described as read-only can still mutate durable state if
@@ -174,6 +181,14 @@ Before updating:
 
 The safest update is not the broadest synchronisation command, but the
 smallest transfer whose scope has been demonstrated.
+
+### Release builds need a recorded source revision
+
+Build releases from an isolated export of the selected commit. Record the
+commit, verify that the export excludes separately maintained operational
+content, and compare checksums of the artifacts selected for installation.
+This keeps local edits out of release builds and helps identify which
+components actually changed.
 
 ### Approved scope does not make later input trusted
 
